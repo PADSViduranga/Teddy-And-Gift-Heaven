@@ -13,7 +13,7 @@ When you finish something, update your row with the file name and change the sta
 | NOT NULL, UNIQUE, DEFAULT | users.email, categories.name, suppliers.name | 1 | V101–V104 | Done |
 | CHECK | Reserved stock ≤ on hand, booked orders ≤ capacity, prices ≥ 0 | 1 | V102, V103 | Done |
 | Indexes | Orders by status and date, stock movements by item and time, report indexes | 1, 10 | V103, V104, V1002 | Done |
-| INNER JOIN | Order lines with product names | 5 | | To do |
+| INNER JOIN | Order lines with product names | 5 | database/queries/member5-orders-joins.sql | Done |
 | LEFT JOIN | Products never sold (slow stock), customers with no orders | 4, 10 | V1003 `v_product_sales`, `v_customer_report` | Done (Member 10) |
 | RIGHT JOIN | Every category with its sales, including empty ones | 4, 10 | V1003 `v_category_sales` | Done (Member 10) |
 | FULL JOIN (LEFT JOIN UNION RIGHT JOIN) | Items sold vs items received, last 30 days | 10 | V1003 `v_stock_in_out_30d` | Done |
@@ -49,6 +49,16 @@ When you finish something, update your row with the file name and change the sta
 | Functions (Member 4) | Available stock, owner-approval limit | 4 | V401 `fn_available_stock`, `fn_adjustment_approval_limit` | Done |
 | Views (Member 4) | Stock levels, low stock, movement history with names (LEFT JOIN), reservations | 4 | V401 | Done |
 | LEFT / RIGHT JOIN (Member 4) | Products with no movements; every category with its units in stock | 4 | database/queries/member4-inventory.sql | Done |
+| LEFT JOIN (Member 5) | Orders including those without payments | 5 | member5-orders-joins.sql | Done |
+| Subqueries (Member 5) | Above-average order values | 5 | member5-orders-joins.sql | Done |
+| GROUP BY and aggregates (Member 5) | Order counts by status | 5 | member5-orders-joins.sql | Done |
+| Date functions (Member 5) | Remaining delivery days | 5 | member5-orders-joins.sql | Done |
+| Views (Member 5) | Delivery capacity and availability | 5 | V501 | Done |
+| Functions (Member 5) | fn_priority_score | 5 | V501 | Done |
+| Stored procedures (Member 5) | Set capacity, place order, edit order | 5 | V501, V502, V503 | Done for listed procedures |
+| Transactions (Member 5) | Atomic placement and rescheduling with rollback | 5 | V502, V503 | Done |
+| Row locking (Member 5) | Protect stock reservations and delivery capacity | 5 | V502, V503 | Implemented; concurrency testing pending |
+| JSON and cursors (Member 5) | Process cart items during order placement | 5 | V502 | Done |
 
 > **Note from Member 4:** since V401, every row inserted into `stock_movements` changes
 > `stock_items` (and is refused if the stock isn't there). To run Member 10's sample data
