@@ -61,6 +61,9 @@ public class SecurityConfig {
                     "/api/inventory/packaging/{id}", "/api/inventory/owners", "/api/inventory/stock/adjust",
                     "/api/inventory/stock/movements", "/api/inventory/stock/low", "/api/inventory/stock/reservations")
                     .hasAnyRole("OWNER", "INVENTORY_MANAGER")
+                .requestMatchers("/api/delivery/my", "/api/delivery/my/*",
+                    "/api/delivery/*/confirm", "/api/delivery/*/fail").hasRole("DRIVER")
+                .requestMatchers("/api/delivery/**").hasRole("OWNER")
                 .anyRequest().denyAll())
             .oauth2ResourceServer(resource -> resource.jwt(jwt -> jwt.jwtAuthenticationConverter(token -> {
                 var account = accounts.activeAccount(Long.parseLong(token.getSubject()));
