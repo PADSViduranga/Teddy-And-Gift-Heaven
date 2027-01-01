@@ -65,8 +65,8 @@ public class DeliveryController {
     }
 
     @GetMapping("/stats")
-    public Map<String, Object> stats() {
-        return service.stats();
+    public Map<String, Object> stats(@RequestParam(defaultValue = "14") int days) {
+        return service.stats(days);
     }
 
     @PostMapping("/assign")

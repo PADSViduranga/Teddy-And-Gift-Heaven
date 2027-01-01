@@ -54,10 +54,13 @@ public class DeliveryService {
         return repository.failures(200);
     }
 
-    public Map<String, Object> stats() {
+    public Map<String, Object> stats(int days) {
+        if (days != 14 && days != 30 && days != 90) {
+            throw new DeliveryRuleException("Choose 14, 30 or 90 days.");
+        }
         Map<String, Object> stats = new LinkedHashMap<>();
         stats.put("totals", repository.statusTotals());
-        stats.put("daily", repository.daily(14));
+        stats.put("daily", repository.daily(days));
         stats.put("drivers", repository.driverPerformance());
         stats.put("reasons", repository.failureReasons());
         return stats;
